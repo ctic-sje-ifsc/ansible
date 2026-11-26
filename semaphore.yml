@@ -1,4 +1,4 @@
 - name: Playbook para rodar roles em computadores específicos.
-  hosts: note_depe
+  hosts: redes_lin
   roles:
     - aluno
