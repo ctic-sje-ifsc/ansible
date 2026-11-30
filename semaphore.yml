@@ -2,3 +2,23 @@
   hosts: redes_lin
   roles:
     - aluno
+
+# - name: Correção cups-client
+#   hosts: administrativo_lin
+#   tasks:
+#     - name: Instalar cups-client versão antiga
+#       ansible.builtin.apt:
+#         pkg:
+#           - libcups2=2.4.2-3+deb12u10
+#           - cups-client=2.4.2-3+deb12u10
+#         state: absent
+#         force: true
+#       ansible.builtin.apt:
+#         pkg:
+#           - libcups2=2.4.2-3+deb12u9
+#           - cups-client=2.4.2-3+deb12u9
+#         state: present
+#     - name: Faz o hold do pacote
+#       ansible.builtin.dpkg_selections:
+#         name: cups-client
+#         selection: hold
