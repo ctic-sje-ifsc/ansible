@@ -4,7 +4,7 @@
 #     - aluno
 
 - name: Correção cups-client
-  hosts: administrativo_lin
+  hosts: administrativos_lin
   tasks:
     - name: Instalar cups-client versão antiga
       ansible.builtin.apt:
