@@ -1,24 +1,25 @@
-# - name: Playbook para rodar roles em computadores específicos.
-#   hosts: redes_lin
-#   roles:
-#     - aluno
+- name: Playbook para rodar roles em computadores específicos.
+  hosts: redes_lin
+  roles:
+    - aluno
 
-- name: Correção cups-client
-  hosts: administrativos_lin
-  tasks:
-    - name: Instalar cups-client versão antiga
-      ansible.builtin.apt:
-        pkg:
-          - libcups2=2.4.2-3+deb12u10
-          - cups-client=2.4.2-3+deb12u10
-        state: absent
-        force: true
-      ansible.builtin.apt:
-        pkg:
-          - libcups2=2.4.2-3+deb12u9
-          - cups-client=2.4.2-3+deb12u9
-        state: present
-    - name: Faz o hold do pacote
-      ansible.builtin.dpkg_selections:
-        name: cups-client
-        selection: hold
+# - name: Correção cups-client
+#   hosts: sje-lin-repro-932620.maquinas.sj.ifsc.edu.br
+#   tasks:
+#     - name: Instalar cups-client versão antiga
+#       ansible.builtin.apt:
+#         pkg:
+#           - cups-bsd #=2.4.2-3+deb12u10
+#           - libcups2=2.4.2-3+deb12u10
+#           - cups-client=2.4.2-3+deb12u10
+#         state: absent
+#         force: true
+#       ansible.builtin.apt:
+#         pkg:
+#           - libcups2=2.4.2-3+deb12u9
+#           - cups-client=2.4.2-3+deb12u9
+#         state: present
+#     - name: Faz o hold do pacote
+#       ansible.builtin.dpkg_selections:
+#         name: cups-client
+#         selection: hold
