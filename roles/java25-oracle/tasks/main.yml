@@ -29,6 +29,7 @@
   ansible.builtin.stat:
     path: /home/aluno
   register: aluno_home
+  when: (ansible_os_family == 'Debian')
 
 - name: Define JAVA_HOME
   ansible.builtin.lineinfile:
@@ -70,3 +71,4 @@
       - jdk-17
       - jdk-21
   when: ansible_os_family == 'Debian'
+
