@@ -1,0 +1,81 @@
+- name: Validar sistema operacional
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == supported_distribution
+      - ansible_distribution_major_version == supported_distribution_major_version
+    fail_msg: "Esta role foi preparada para Debian 12."
+
+# ==========================================
+# FIREFOX
+# ==========================================
+
+- name: Criar diretorio de politicas do Firefox
+  ansible.builtin.file:
+    path: "{{ firefox_policy_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Configurar politica do Firefox
+  ansible.builtin.template:
+    src: firefox-policies.json.j2
+    dest: "{{ firefox_policy_dir }}/policies.json"
+    owner: root
+    group: root
+    mode: '0644'
+    validate: "/usr/bin/python3 -m json.tool %s"
+    backup: true
+
+# ==========================================
+# GOOGLE CHROME
+# ==========================================
+
+- name: Criar diretorio de politicas do Chrome
+  ansible.builtin.file:
+    path: "{{ chrome_policy_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Configurar politica do Chrome
+  ansible.builtin.template:
+    src: chrome-policies.json.j2
+    dest: "{{ chrome_policy_dir }}/instituicao.json"
+    owner: root
+    group: root
+    mode: '0644'
+    validate: "/usr/bin/python3 -m json.tool %s"
+    backup: true
+
+# ==========================================
+# SYSTEMD-LOGIND
+# ==========================================
+
+- name: Criar diretorio de configuracao do logind
+  ansible.builtin.file:
+    path: "{{ logind_config_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Configurar encerramento de processos no logout
+  ansible.builtin.template:
+    src: logind.conf.j2
+    dest: "{{ logind_config_dir }}/{{ logind_config_file }}"
+    owner: root
+    group: root
+    mode: '0644'
+    backup: true
+  notify: Reiniciar systemd-logind
+
+- name: Remover chaveiro de sessão - Linux
+  ansible.builtin.apt:
+    state: absent
+    pkg:
+      - seahorse
+      - gnome-keyring-pkcs11
+      - gnome-keyring
+  when: ansible_os_family == 'Debian'

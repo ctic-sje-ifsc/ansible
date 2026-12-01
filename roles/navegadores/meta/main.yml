@@ -1,0 +1,12 @@
+galaxy_info:
+  role_name: seguranca_navegadores
+  author: Administracao de TI
+  description: Politicas de seguranca para Firefox, Chrome e systemd-logind
+  license: MIT
+  min_ansible_version: "2.15"
+  platforms:
+    - name: Debian
+      versions:
+        - bookworm
+
+dependencies: []

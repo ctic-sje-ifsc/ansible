@@ -1,0 +1,16 @@
+# Firefox
+firefox_policy_dir: /etc/firefox/policies
+firefox_private_browsing: 2
+
+# Google Chrome
+chrome_policy_dir: /etc/opt/chrome/policies/managed
+chrome_incognito_mode: 2
+
+# systemd-logind
+logind_config_dir: /etc/systemd/logind.conf.d
+logind_config_file: 60-encerrar-sessao.conf
+kill_user_processes: true
+
+# Validacao
+supported_distribution: Debian
+supported_distribution_major_version: "12"
