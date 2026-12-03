@@ -1,7 +1,8 @@
 - name: Playbook para rodar roles em computadores específicos.
   hosts: meios_lin
-  roles:
-    - packettracer
+  tasks:
+    - name: shutdown computer
+      raw: poweroff
 
 # - name: Correção cups-client
 #   hosts: sje-lin-repro-932620.maquinas.sj.ifsc.edu.br
