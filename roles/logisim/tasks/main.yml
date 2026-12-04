@@ -28,5 +28,5 @@
     path: C:\instaladores\logisim-evolution-5.1.0.msi
     arguments:
       - /quiet
-    # product_id: {5BF32B95-4930-40AC-A756-C2837997EAA2}
+    product_id: {5BF32B95-4930-40AC-A756-C2837EAA2}
   when: ansible_os_family == 'Windows'
