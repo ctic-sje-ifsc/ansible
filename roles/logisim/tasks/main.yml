@@ -16,3 +16,21 @@
 #       - javaruntime
 #       - logisim-evolution
 #   when: ansible_os_family == 'Windows'
+
+- name: Baixa o logisim evolution - Windows
+  ansible.windows.win_get_url:
+    url: 'http://ansiblefiles.sj.ifsc.edu.br/logisim-evolution-5.1.0.msi'
+    dest: C:\instaladores
+  tags:
+    - download
+  when: ansible_os_family == 'Windows'
+
+- name: Instalar o logisim evolution - Windows
+  ansible.windows.win_package:
+    path: C:\instaladores\logisim-evolution-5.1.0.msi
+    arguments:
+      - /quiet
+    # product_id: {5BF32B95-4930-40AC-A756-C2837997EAA2}
+  tags:
+    - install_logisim
+ when: ansible_os_family == 'Windows'

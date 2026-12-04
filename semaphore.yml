@@ -1,7 +1,7 @@
 - name: Playbook para rodar roles em computadores específicos.
-  hosts: meios_lin
+  hosts: 191.36.8.181
   roles:
-    - packettracer
+    - logisim
 
 # - name: Correção cups-client
 #   hosts: sje-lin-repro-932620.maquinas.sj.ifsc.edu.br
