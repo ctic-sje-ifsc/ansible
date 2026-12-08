@@ -9,14 +9,6 @@
     deb: https://github.com/logisim-evolution/logisim-evolution/releases/download/v5.1.0/logisim-evolution_5.1.0_amd64.deb
   when: ansible_os_family == 'Debian'
 
-# #Windows
-# - name: Instalar logisim evolution - Windows
-#   chocolatey.chocolatey.win_chocolatey:
-#     name:
-#       - javaruntime
-#       - logisim-evolution
-#   when: ansible_os_family == 'Windows'
-
 - name: Baixa o logisim evolution - Windows
   ansible.windows.win_get_url:
     url: 'http://ansiblefiles.sj.ifsc.edu.br/logisim-evolution-5.1.0.msi'
