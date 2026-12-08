@@ -1,7 +1,7 @@
 - name: Playbook para rodar roles em computadores específicos.
   hosts: 191.36.8.190
   roles:
-    - logisim, jetbrains
+    - jetbrains
   
 # - name: Correção cups-client
 #   hosts: sje-lin-repro-932620.maquinas.sj.ifsc.edu.br
