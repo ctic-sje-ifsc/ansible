@@ -7,7 +7,7 @@
 
 - name: Baixa e instala pycharm
   ansible.builtin.unarchive:
-    src: http://ansiblefiles.sj.ifsc.edu.br/pycharm-2025.3.1.tar.gz
+    src: http://ansiblefiles.sj.ifsc.edu.br/pycharm-2026.3.1.tar.gz
     dest: /opt/
     remote_src: true
     creates: /opt/pycharm/bin/pycharm
