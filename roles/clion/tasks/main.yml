@@ -8,7 +8,7 @@
 
 - name: Baixa e instala clion
   ansible.builtin.unarchive:
-    src: http://ansiblefiles.sj.ifsc.edu.br/CLion-2025.3.1.tar.gz
+    src: http://ansiblefiles.sj.ifsc.edu.br/CLion-2026.3.1.tar.gz
     dest: /opt/
     remote_src: true
     creates: /opt/clion/bin/clion
